@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# demo video tooling: dependencies, recorded frames and rendered output
+/demo-video/node_modules
+/demo-video/out
+/demo-video/*.mp4
+/demo-video/probe.js
+
+# local Claude settings
+.claude/settings.local.json
