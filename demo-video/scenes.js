@@ -61,6 +61,15 @@ module.exports = [
     run: async (S) => { await S.sleep(120); await go(S); for (const [i, f] of [0.42, 0.56, 0.7, 0.84].entries()) { await S.frac(f); await tileOn(S, i); } },
   },
   {
+    id: "01b-flow", transition: "fade", tail: 0.9,
+    prep: showCard(require("./flow")),
+    run: async (S) => {
+      await S.sleep(120); await go(S);
+      // each step lights up as the narration reaches it
+      for (const [i, f] of [0.1, 0.27, 0.36, 0.58, 0.72, 0.84].entries()) { await S.frac(f); await S.page.evaluate((i) => window.step(i), i); }
+    },
+  },
+  {
     id: "02-home", label: `${W} · Home`, transition: "slideleft",
     prep: async (S) => { await S.goto("/"); await S.page.mouse.move(980, 470); },
     run: async (S) => {
