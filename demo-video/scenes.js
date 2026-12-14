@@ -101,6 +101,17 @@ module.exports = [
     },
   },
   {
+    id: "05b-qr", label: `${W} · Your QR code`,
+    run: async (S) => {
+      await S.try("qr", async () => {
+        const box = S.page.getByText("Your KOIN QR code is ready").locator("xpath=ancestor::div[contains(@class,'rounded-xl')][1]");
+        await S.zoom(box, 1.45, 0.7);
+        await S.note(box, "Made by KOIN, unique to this member", 1900);
+        await S.clearNotes(); await S.zoomOut(0.5);
+      });
+    },
+  },
+  {
     id: "06-login", label: `${W} · Sign in`,
     prep: async (S) => { await S.goto("/login"); await S.page.evaluate(() => localStorage.removeItem("koin.session")); await S.goto("/login"); await S.page.mouse.move(700, 250); },
     run: async (S) => {
@@ -181,6 +192,17 @@ module.exports = [
   },
 
   {
+    id: "11b-card", label: `${P} · My KOIN card`,
+    prep: async (S) => { await S.scrollTo(0, 10); },
+    run: async (S) => {
+      await nav(S, "My KOIN card");
+      await S.try("front", () => S.note(S.page.getByText("Member since").locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]"), "The printed card, bank-card size", 1100));
+      await S.try("back", async () => { await S.clearNotes(); await S.click(S.page.getByRole("tab", { name: /back/i }), 300); await S.note(S.page.getByText("Scan this code").locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]"), "QR on the back: check in, or open the profile", 1300); });
+      await S.try("status", () => S.note(head(S, "Where your card is").locator("xpath=ancestor::*[contains(@class,'card')][1]"), "Generated → digital → printed → handed over", 1700));
+      await S.clearNotes();
+    },
+  },
+  {
     id: "13-leader", label: `${C} · Overview`, transition: "slideleft",
     prep: async (S) => { await signInAs(S, "Chapter leader"); },
     run: async (S) => {
@@ -212,6 +234,28 @@ module.exports = [
     },
   },
 
+  {
+    id: "15b-cards", label: `${C} · Member cards and door scan`,
+    prep: async (S) => { await S.scrollTo(0, 10); },
+    run: async (S) => {
+      await nav(S, "Member cards");
+      await S.try("print", async () => {
+        await S.click(btn(S, "Print card", true), 420); await S.sleep(350);
+        await S.click(btn(S, "Mark handed over"), 380);
+        await S.note(S.page.locator("tbody"), "Print, then hand over at induction", 900);
+        await S.clearNotes();
+      });
+      await S.try("scan", async () => {
+        const scan = btn(S, /^Scan /);
+        await S.scrollToEl(head(S, "Scan at the door"), 110, 700);
+        await S.zoom(scan, 1.3, 0.6);
+        await S.click(scan, 350);
+        await S.sleep(2100);
+        await S.note(S.page.getByText("Added to the chapter register").locator("xpath=ancestor::div[contains(@class,'rounded-[24px]')][1]"), "One scan: present in the register", 1500);
+        await S.clearNotes(); await S.zoomOut(0.5);
+      });
+    },
+  },
   {
     id: "18-council", label: `${K} · Overview`, transition: "slideleft",
     prep: async (S) => { await signInAs(S, "Council admin"); },

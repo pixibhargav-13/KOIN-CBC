@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, CheckCircle2, CircleAlert, Eye, EyeOff } 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "@/components/toaster";
+import { memberIdOf, memberLink, Qr, slugOf } from "@/components/member-qr";
 import { signUp } from "@/lib/auth";
 import { categoryTree, chapters } from "@/lib/data";
 
@@ -51,6 +52,14 @@ export function SignupForm() {
           Your account is ready and your request for the <strong>{f.category}</strong> seat in {chapter.name} has gone to the membership committee.
           {seatOpen ? " The seat is open, so expect a call within two days." : " That seat is taken today, so you are first on the waitlist."}
         </p>
+        <div className="pop-in flex w-full items-center gap-4 rounded-xl border border-hairline bg-soft p-4">
+          <Qr value={memberLink(slugOf(f.name))} size={116} label={`Your KOIN QR code, ${f.name}`} className="border border-hairline" />
+          <div className="flex min-w-0 flex-col gap-1 text-sm">
+            <span className="font-bold text-navy">Your KOIN QR code is ready</span>
+            <span className="num text-[13px] font-semibold tracking-[0.08em]">{memberIdOf(slugOf(f.name), chapter.name)}</span>
+            <span className="text-[13px] leading-snug text-ink-2">It checks you in at meetings from day one. Your printed card is handed to you at your induction.</span>
+          </div>
+        </div>
         <p className="rounded-lg bg-info-bg px-3.5 py-2.5 text-[13px] text-navy">In this demo your portal opens immediately. In the live product it opens once the committee approves you and your dues are paid.</p>
         <button type="button" className="btn btn-lg btn-primary" onClick={() => router.push("/portal")}>Open my portal <ArrowRight size={17} aria-hidden="true" /></button>
       </div>

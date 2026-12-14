@@ -187,3 +187,8 @@ h3 {
   .float-a, .float-b, .marquee-track, .page-in > *, .toast-in, .pop-in, .ring-draw, .pulse-dot, .kenburns { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* QR scanner sweep on the chapter "Member cards" page */
+@keyframes scan-sweep { 0%, 100% { top: 12px; } 50% { top: calc(100% - 14px); } }
+.scan-line { animation: scan-sweep 1.1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scan-line { animation: none; top: 50%; } }

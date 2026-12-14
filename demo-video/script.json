@@ -1,18 +1,78 @@
 [
- {"id":"01-intro","text":"This is KOIN, the Culture and Business Council. Here is the whole platform, in under three minutes."},
- {"id":"02-home","text":"The website explains the idea. Business owners meet every week, one seat per profession, and pass each other trusted referrals."},
- {"id":"03-chapters","text":"Visitors check whether their profession's seat is still open, then book a guest visit."},
- {"id":"05-signup","text":"Joining takes three short steps. About you, your business, and your chapter, with a live check that the seat is free."},
- {"id":"06-login","text":"Members sign in with a mobile code or a password, and each role lands in its own console."},
- {"id":"07-dashboard","text":"The member's home shows the KOIN Score, the next meeting, and the referrals waiting on you."},
- {"id":"08-give","text":"Giving a referral takes under a minute. Pick the member, add the contact, mark how warm it is, and send."},
- {"id":"09-close","text":"Each referral moves through clear stages. When it closes, the member says thanks, and records the value in rupees."},
- {"id":"12-more","text":"One-to-ones, guests, the directory, events and dues are all one click away."},
- {"id":"11-score","text":"And the score page shows exactly where every point comes from."},
- {"id":"13-leader","text":"Chapter leaders get their own console, starting with what needs attention."},
- {"id":"14-runner","text":"On meeting day, the president runs a timed agenda, and referrals are counted live."},
- {"id":"15-register","text":"Attendance comes in by Q R code, and new applications move across a simple board."},
- {"id":"18-council","text":"The council console brings every chapter together in one view."},
- {"id":"19-rules","text":"Head office can launch chapters, tune the scoring rules, and see every change in the audit log."},
- {"id":"21-outro","text":"That's KOIN. A working first draft, ready for your feedback."}
+ {
+  "id": "01-intro",
+  "text": "This is KOIN, the Culture and Business Council. Here is the whole platform, in under three minutes."
+ },
+ {
+  "id": "02-home",
+  "text": "The website explains the idea. Business owners meet every week, one seat per profession, and pass each other trusted referrals."
+ },
+ {
+  "id": "03-chapters",
+  "text": "Visitors check whether their profession's seat is still open, then book a guest visit."
+ },
+ {
+  "id": "05-signup",
+  "text": "Joining takes three short steps. About you, your business, and your chapter, with a live check that the seat is free."
+ },
+ {
+  "id": "05b-qr",
+  "text": "The moment a member joins, KOIN generates their personal Q R code."
+ },
+ {
+  "id": "06-login",
+  "text": "Members sign in with a mobile code or a password, and each role lands in its own console."
+ },
+ {
+  "id": "07-dashboard",
+  "text": "The member's home shows the KOIN Score, the next meeting, and the referrals waiting on you."
+ },
+ {
+  "id": "08-give",
+  "text": "Giving a referral takes under a minute. Pick the member, add the contact, mark how warm it is, and send."
+ },
+ {
+  "id": "09-close",
+  "text": "Each referral moves through clear stages. When it closes, the member says thanks, and records the value in rupees."
+ },
+ {
+  "id": "12-more",
+  "text": "One-to-ones, guests, the directory, events and dues are all one click away."
+ },
+ {
+  "id": "11-score",
+  "text": "And the score page shows exactly where every point comes from."
+ },
+ {
+  "id": "11b-card",
+  "text": "Every member has a KOIN card. The digital card works from day one, and the printed card is handed over at induction."
+ },
+ {
+  "id": "13-leader",
+  "text": "Chapter leaders get their own console, starting with what needs attention."
+ },
+ {
+  "id": "14-runner",
+  "text": "On meeting day, the president runs a timed agenda, and referrals are counted live."
+ },
+ {
+  "id": "15-register",
+  "text": "Attendance comes in by Q R code, and new applications move across a simple board."
+ },
+ {
+  "id": "15b-cards",
+  "text": "The chapter prints each card and hands it over. At the door, one scan marks the member present."
+ },
+ {
+  "id": "18-council",
+  "text": "The council console brings every chapter together in one view."
+ },
+ {
+  "id": "19-rules",
+  "text": "Head office can launch chapters, tune the scoring rules, and see every change in the audit log."
+ },
+ {
+  "id": "21-outro",
+  "text": "That's KOIN. A working first draft, ready for your feedback."
+ }
 ]

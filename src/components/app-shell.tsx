@@ -4,7 +4,7 @@ import {
   Award, BadgeIndianRupee, BarChart3, Bell, BookOpen, Building2, CalendarCheck, CalendarDays, ChevronsUpDown,
   ClipboardCheck, ClipboardList, Gauge, Globe, GraduationCap, HandCoins, Handshake, HeartPulse, History,
   IdCard, LayoutDashboard, LogOut, Megaphone, Menu, MessageSquareText, PanelLeftClose, PanelLeftOpen, Presentation,
-  ReceiptText, Search, Send, Settings2, ShieldCheck, Tags, UserPlus, Users, UsersRound, Wallet, X, type LucideIcon,
+  QrCode, ReceiptText, Search, Send, Settings2, ShieldCheck, Tags, UserPlus, Users, UsersRound, Wallet, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -39,6 +39,7 @@ const consoles: Record<Area, { name: string; sub: string; icon: LucideIcon; grou
       { title: "Me", items: [
         { href: "/portal/score", label: "KOIN Score", icon: Award },
         { href: "/portal/billing", label: "Dues & invoices", icon: ReceiptText, badge: "1" },
+        { href: "/portal/card", label: "My KOIN card", icon: QrCode },
         { href: "/portal/profile", label: "Profile & card", icon: IdCard },
       ] },
     ],
@@ -56,6 +57,7 @@ const consoles: Record<Area, { name: string; sub: string; icon: LucideIcon; grou
         { href: "/chapter/applications", label: "Applications", icon: ClipboardList, badge: "6" },
         { href: "/chapter/members", label: "Member health", icon: HeartPulse },
         { href: "/chapter/guests", label: "Guest pipeline", icon: UserPlus },
+        { href: "/chapter/cards", label: "Member cards", icon: QrCode },
       ] },
       { title: "Money and reports", items: [
         { href: "/chapter/finance", label: "Finance", icon: Wallet },
